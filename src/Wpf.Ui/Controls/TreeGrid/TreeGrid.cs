@@ -63,7 +63,30 @@ public class TreeGrid : System.Windows.Controls.Primitives.Selector
 
     private void Headers_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        throw new NotImplementedException();
+        // Handle collection changes for the Headers property
+        switch (e.Action)
+        {
+            case NotifyCollectionChangedAction.Add:
+                // New headers were added - update the visual tree if needed
+                OnHeadersChanged(new DependencyPropertyChangedEventArgs(HeadersProperty, Headers, Headers));
+                break;
+            case NotifyCollectionChangedAction.Remove:
+                // Headers were removed - update the visual tree if needed
+                OnHeadersChanged(new DependencyPropertyChangedEventArgs(HeadersProperty, Headers, Headers));
+                break;
+            case NotifyCollectionChangedAction.Replace:
+                // Headers were replaced - update the visual tree if needed
+                OnHeadersChanged(new DependencyPropertyChangedEventArgs(HeadersProperty, Headers, Headers));
+                break;
+            case NotifyCollectionChangedAction.Reset:
+                // Collection was reset - update the visual tree if needed
+                OnHeadersChanged(new DependencyPropertyChangedEventArgs(HeadersProperty, Headers, Headers));
+                break;
+            case NotifyCollectionChangedAction.Move:
+                // Headers were moved - update the visual tree if needed
+                OnHeadersChanged(new DependencyPropertyChangedEventArgs(HeadersProperty, Headers, Headers));
+                break;
+        }
     }
 
     /*/// <summary>
