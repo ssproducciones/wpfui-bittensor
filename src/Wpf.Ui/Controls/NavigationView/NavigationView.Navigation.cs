@@ -128,9 +128,7 @@ public partial class NavigationView
     /// <inheritdoc />
     public virtual bool GoForward()
     {
-        throw new NotImplementedException();
-
-        /*if (Journal.Count <= 1)
+        if (Journal.Count <= 1)
         {
             return false;
         }
@@ -139,10 +137,11 @@ public partial class NavigationView
 
         if (_currentIndexInJournal > Journal.Count - 1)
         {
+            _currentIndexInJournal = Journal.Count - 1;
             return false;
         }
 
-        return Navigate(Journal[_currentIndexInJournal]);*/
+        return Navigate(Journal[_currentIndexInJournal]);
     }
 
     /// <inheritdoc />

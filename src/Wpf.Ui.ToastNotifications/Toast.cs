@@ -3,6 +3,8 @@
 // Copyright (C) Leszek Pomianowski and WPF UI Contributors.
 // All Rights Reserved.
 
+using System.Windows;
+
 namespace Wpf.Ui.ToastNotifications;
 
 /// <summary>
@@ -11,11 +13,32 @@ namespace Wpf.Ui.ToastNotifications;
 public class Toast
 {
     /// <summary>
+    /// Gets or sets the title of the toast notification.
+    /// </summary>
+    public string Title { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the message content of the toast notification.
+    /// </summary>
+    public string Message { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the duration in seconds for which the toast is displayed.
+    /// </summary>
+    public int Duration { get; set; } = 5;
+
+    /// <summary>
+    /// Gets or sets the icon to display in the toast notification.
+    /// </summary>
+    public SymbolRegular Icon { get; set; } = SymbolRegular.Info24;
+
+    /// <summary>
     /// Displays the toast notification.
     /// </summary>
     public void Show()
     {
-        // TODO: Implement native Toast without external libraries
-        throw new NotImplementedException();
+        // Create a simple toast window
+        var toastWindow = new ToastWindow(Title, Message, Icon, Duration);
+        toastWindow.Show();
     }
 }
